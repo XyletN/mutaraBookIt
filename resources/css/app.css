@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+@source '../../resources/js/**/*.vue';
+@source '../../resources/js/**/*.ts';
+@source '../../resources/views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-brand-50: #edfcf8;
+    --color-brand-100: #d2f7ee;
+    --color-brand-200: #a8eddf;
+    --color-brand-300: #72ddcc;
+    --color-brand-400: #3cc4b4;
+    --color-brand-500: #1ba899;
+    --color-brand-600: #0d7a6f;
+    --color-brand-700: #0d625a;
+    --color-brand-800: #0f4f49;
+    --color-brand-900: #103f3b;
+    --color-brand-950: #052622;
+
+    --color-ink-50: #f4f7f9;
+    --color-ink-100: #e3eaef;
+    --color-ink-200: #c8d5de;
+    --color-ink-300: #a1b6c4;
+    --color-ink-400: #7290a4;
+    --color-ink-500: #547286;
+    --color-ink-600: #405a6c;
+    --color-ink-700: #354a58;
+    --color-ink-800: #253744;
+    --color-ink-900: #102433;
+    --color-ink-950: #081722;
+
+    --shadow-soft: 0 18px 45px -24px rgba(8, 35, 29, 0.35);
+    --shadow-card: 0 1px 2px rgba(16, 36, 51, 0.04), 0 12px 32px -22px rgba(16, 36, 51, 0.28);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-image:
+            radial-gradient(1200px 600px at 100% -10%, rgba(13, 122, 111, 0.06), transparent 55%),
+            radial-gradient(900px 500px at -10% 0%, rgba(56, 189, 248, 0.05), transparent 50%);
+        background-attachment: fixed;
+    }
+
+    ::selection {
+        background: rgba(13, 122, 111, 0.2);
+    }
+}
+
+@layer components {
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost,
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:scale-[0.99];
+    }
+
+    .btn-secondary {
+        @apply border border-slate-200 bg-white text-ink-800 hover:border-brand-200 hover:bg-brand-50/60;
+    }
+
+    .btn-ghost {
+        @apply text-ink-600 hover:bg-slate-100 hover:text-ink-900;
+    }
+
+    .btn-danger {
+        @apply bg-rose-600 text-white hover:bg-rose-700;
+    }
+
+    .btn-sm {
+        @apply rounded-lg px-3 py-1.5 text-xs;
+    }
+
+    .card {
+        @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+    }
+
+    .input {
+        @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10;
+    }
+
+    .label {
+        @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-500;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide;
+    }
+
+    .table-wrap {
+        @apply overflow-x-auto rounded-2xl border border-slate-200 bg-white;
+    }
+
+    .table-base {
+        @apply min-w-full divide-y divide-slate-100 text-sm;
+    }
+
+    .table-base th {
+        @apply whitespace-nowrap bg-slate-50/80 px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-ink-500;
+    }
+
+    .table-base td {
+        @apply whitespace-nowrap px-4 py-3.5 text-ink-700;
+    }
+
+    .link {
+        @apply font-semibold text-brand-700 underline-offset-4 hover:underline;
+    }
+
+    .section-title {
+        @apply text-lg font-bold tracking-tight text-ink-900;
+    }
+
+    .muted {
+        @apply text-sm text-ink-500;
+    }
+}
+
+@layer utilities {
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(84, 114, 134, 0.35) transparent;
+    }
+
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .grid-pattern {
+        background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-size: 32px 32px;
+    }
+}
